@@ -18,6 +18,7 @@ API RESTful construida con una arquitectura orientada a microservicios para la g
 ## 🛠️ Instrucciones de Ejecución
 
 1. Clona este repositorio:
+   
    ```
    git clone <URL>
    ```
@@ -41,5 +42,3 @@ Allí estan todos los endpoints disponibles (`GET`, `POST`, `PUT`, `DELETE`), ve
 Para apagar los contenedores y limpiar la red, ejecutar:
 
 ```docker-compose down```
-
-
