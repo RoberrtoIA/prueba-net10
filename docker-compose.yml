@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  # 1. Base de datos SQL Server
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver_prueba
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=PruebaIntegral123!
+    ports:
+      - "1433:1433"
+
+  # 2. La API en .NET
+  api:
+    build:
+      context: .
+      dockerfile: PruebaTecnicaAPI/Dockerfile
+    container_name: api_prueba
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      # Cuando se levante en Docker, usará "db" en lugar de "localhost"
+      - ConnectionStrings__DefaultConnection=Server=db,1433;Database=PruebaTecnicaDB;User Id=sa;Password=PruebaIntegral123!;TrustServerCertificate=True;
