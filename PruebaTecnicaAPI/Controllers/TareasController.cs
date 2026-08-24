@@ -103,15 +103,15 @@ namespace PruebaTecnicaAPI.Controllers
 
         // PUT: api/Tareas/5
         /// <summary>
-        /// Actualiza la información de una tarea existente.
+        /// Actualiza únicamente el estado (completada/pendiente) de una tarea existente.
         /// </summary>
         /// <param name="id">El identificador de la tarea a actualizar.</param>
-        /// <param name="tareaDTO">Los nuevos datos de la tarea.</param>
+        /// <param name="estadoDTO">El nuevo estado de la tarea.</param>
         [HttpPut("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(typeof(ErrorRespuestaDTO), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ErrorRespuestaDTO), StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> PutTarea(int id, TareaCreacionDTO tareaDTO)
+        public async Task<IActionResult> PutTarea(int id, TareaActualizarEstadoDTO estadoDTO)
         {
             var tarea = await _context.Tareas.FindAsync(id);
             if (tarea == null)
@@ -119,15 +119,8 @@ namespace PruebaTecnicaAPI.Controllers
                 return NotFound("La tarea no existe.");
             }
 
-            var usuarioExiste = await _context.Usuarios.AnyAsync(u => u.Id == tareaDTO.UsuarioId);
-            if (!usuarioExiste)
-            {
-                return BadRequest("El UsuarioId especificado no existe.");
-            }
-
-            tarea.Titulo = tareaDTO.Titulo;
-            tarea.IsCompletada = tareaDTO.IsCompletada;
-            tarea.UsuarioId = tareaDTO.UsuarioId;
+            // Actualizamos únicamente el estado booleano
+            tarea.IsCompletada = estadoDTO.IsCompletada;
 
             await _context.SaveChangesAsync();
 

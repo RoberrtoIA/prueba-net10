@@ -59,6 +59,6 @@ Para apagar los contenedores y limpiar la red, ejecutar:
 
 6. Usuario.cs y Tarea.cs: Clases que son la representación de las entidades de la base de datos para el ORM.
 
-7. UsuarioCreacionDTO.cs, UsuarioDTO.cs, TareaCreacionDTO.cs, TareaDTO.cs y ErrorRespuestaDTO.cs: Clases para el mapeo de la respuesta de los endpoints.
+7. UsuarioCreacionDTO.cs, UsuarioDTO.cs, TareaCreacionDTO.cs, TareaDTO.cs y ErrorRespuestaDTO.cs, TareaActualizarEstadoDTO: Clases para el mapeo de la respuesta de los endpoints.
 
 8. UsuariosController.cs y TareasController.cs: Los controladores de los endpoints de los 2 recursos, Usuarios y Tareas, respectivamente.
