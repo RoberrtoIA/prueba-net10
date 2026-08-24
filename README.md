@@ -20,7 +20,7 @@ API RESTful construida con una arquitectura orientada a microservicios para la g
 1. Clona este repositorio:
    
    ```
-   git clone <URL>
+   git clone https://github.com/RoberrtoIA/prueba-net10.git
    ```
 
 2. Navega a la carpeta raíz del proyecto donde se encuentra el archivo `docker-compose.yml`
